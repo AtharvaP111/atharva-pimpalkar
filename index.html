@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atharva Pimpalkar | Analog, Mixed-Signal and RF IC Design</title>
+  <meta name="description" content="Atharva P. Pimpalkar, M.Tech in Solid State Devices at IIT Bombay. Analog, mixed-signal and RF IC design projects: OTA, SAR and incremental delta-sigma ADCs, LNAs, LC VCO and PLL, with layout and post-layout verification.">
+  <meta name="author" content="Atharva P. Pimpalkar">
+  <meta name="theme-color" content="#121920">
+  <link rel="canonical" href="https://atharvap111.github.io/atharva-pimpalkar/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Atharva Pimpalkar | Analog, Mixed-Signal and RF IC Design">
+  <meta property="og:description" content="M.Tech, Solid State Devices, IIT Bombay. Circuit design from hand calculation to post-layout: OTAs, comparators, data converters, LNAs and VCOs.">
+  <meta property="og:url" content="https://atharvap111.github.io/atharva-pimpalkar/">
+  <meta property="og:image" content="https://atharvap111.github.io/atharva-pimpalkar/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <script>
+    /* Theme + intro set before first paint */
+    (function () {
+      var d = document.documentElement;
+      try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t); } catch (e) {}
+      if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('intro');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Atharva P. Pimpalkar",
+    "jobTitle": "M.Tech student, Solid State Devices",
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Bombay" },
+      { "@type": "CollegeOrUniversity", "name": "Yeshwantrao Chavan College of Engineering, Nagpur" }
+    ],
+    "knowsAbout": ["Analog IC design", "Mixed-signal IC design", "RF IC design", "Analog layout"],
+    "url": "https://atharvap111.github.io/atharva-pimpalkar/",
+    "sameAs": ["https://www.linkedin.com/in/atharva-pimpalkar-a2368b1b5/", "https://github.com/AtharvaP111"]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Opening logo: plays once per page load, click or press any key to skip -->
+  <div id="intro" aria-hidden="true">
+    <div class="intro-inner">
+      <svg class="mono" viewBox="0 0 100 100" width="132" height="132">
+        <rect class="die" x="5" y="5" width="90" height="90" rx="10" pathLength="1"/>
+        <path class="trace" pathLength="1" d="M22 78 V38 L36 24 L50 38 V78"/>
+        <path class="trace" pathLength="1" d="M22 56 H50"/>
+        <path class="trace" pathLength="1" d="M60 78 V24 H74 L82 32 V44 L74 52 H60"/>
+        <circle class="via" cx="22" cy="78" r="3.6"/>
+        <circle class="via" cx="50" cy="78" r="3.6"/>
+        <circle class="via" cx="60" cy="78" r="3.6"/>
+      </svg>
+      <p class="intro-name">Atharva P. Pimpalkar</p>
+    </div>
+  </div>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-in">
+      <a class="brand" href="#top" aria-label="Atharva Pimpalkar, back to top">
+        <svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true">
+          <rect x="5" y="5" width="90" height="90" rx="12" class="b-die"/>
+          <path class="b-tr" d="M22 78 V38 L36 24 L50 38 V78 M22 56 H50 M60 78 V24 H74 L82 32 V44 L74 52 H60"/>
+        </svg>
+        <span>Atharva Pimpalkar</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#seminar">Seminar &amp; awards</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to light theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1>Atharva P.<br>Pimpalkar</h1>
+          <p class="role">Analog, mixed-signal and RF IC design</p>
+          <p class="affil">M.Tech, Solid State Devices, IIT Bombay</p>
+          <p class="summary">
+            I design circuits from hand calculation to post-layout: OTAs, comparators, data converters,
+            LNAs and VCOs across 45 nm, 65 nm and 180 nm CMOS. My thesis is an on-chip parametric
+            measurement interface for antifuse OTP memory, built around an incremental ΔΣ modulator.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#projects">See projects</a>
+            <a class="btn" href="mailto:atharvapimpalkar2@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+              Email
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/atharva-pimpalkar-a2368b1b5/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/AtharvaP111" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <figure class="sheet" aria-labelledby="sheet-cap">
+          <div class="sheet-canvas" id="schematic"></div>
+          <figcaption class="tblock" id="sheet-cap">
+            <div class="tb tb-title"><span>Title</span>Two-stage RC-compensated OTA</div>
+            <div class="tb"><span>Process</span>GPDK 45 nm</div>
+            <div class="tb"><span>DC gain</span>48.23 dB</div>
+            <div class="tb"><span>UGB</span>141.32 MHz</div>
+            <div class="tb"><span>Phase margin</span>64.71°</div>
+            <div class="tb"><span>Power, VDD 1.2 V</span>0.177 mW</div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section class="sec" id="about">
+      <div class="wrap">
+        <div class="sec-head"><h2>About</h2><span class="trace" aria-hidden="true"></span></div>
+        <div class="about-grid">
+          <div class="prose">
+            <p>
+              I'm an M.Tech student in Solid State Devices at IIT Bombay, working on analog, mixed-signal
+              and RF circuits. My projects run from transistor sizing by hand through schematic design,
+              layout with DRC and LVS checks, and post-layout simulation in Cadence Virtuoso, on GPDK 45 nm,
+              UMC 65 nm and SCL 180 nm processes.
+            </p>
+            <p>
+              My thesis, guided by Prof. Udayan Ganguly, is an on-chip characterization and reliability
+              monitoring interface for antifuse OTP memory. Alongside my studies I am a Research Assistant
+              at MCL, IIT Bombay, where I run the lab's server infrastructure and Synopsys EDA tools.
+            </p>
+            <p>
+              Before IIT Bombay I worked for about a year and a half as a Programmer Analyst at Cognizant,
+              looking after Qlik Sense platform upgrades and incidents. Outside the lab I run, play
+              badminton and play Matiks.
+            </p>
+          </div>
+          <aside class="facts" aria-label="At a glance">
+            <h3>Areas of interest</h3>
+            <ul class="interest">
+              <li>Analog IC design</li>
+              <li>Mixed-signal IC design</li>
+              <li>Radio-frequency IC design</li>
+              <li>Analog layout</li>
+            </ul>
+            <dl class="glance">
+              <div><dt>M.Tech CPI</dt><dd>8.76</dd></div>
+              <div><dt>B.Tech CPI</dt><dd>8.66</dd></div>
+              <div><dt>Processes</dt><dd>GPDK 45 nm, UMC 65 nm, SCL 180 nm, Sky130A</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PROJECTS ============================== -->
+    <section class="sec" id="projects">
+      <div class="wrap">
+        <div class="sec-head"><h2>Projects</h2><span class="trace" aria-hidden="true"></span></div>
+        <p class="sec-lede">Thesis, seminar and course work at IIT Bombay. Open a project for its full specification table, design notes and figures.</p>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects by area"></div>
+        <div class="grid" id="project-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============================== SKILLS ============================== -->
+    <section class="sec" id="skills">
+      <div class="wrap">
+        <div class="sec-head"><h2>Skills</h2><span class="trace" aria-hidden="true"></span></div>
+        <div class="matrix">
+          <div class="mrow">
+            <h3>Analog, mixed-signal and RF design</h3>
+            <ul class="tags">
+              <li>Two-stage OTA with RC compensation</li>
+              <li>Common-mode feedback</li>
+              <li>Flipped voltage follower INA</li>
+              <li>StrongARM latched comparator</li>
+              <li>SAR ADC with charge-redistribution DAC</li>
+              <li>Incremental ΔΣ modulator</li>
+              <li>Correlated double sampling</li>
+              <li>Inductively degenerated LNA</li>
+              <li>Resistive-feedback LNA</li>
+              <li>LC cross-coupled VCO</li>
+              <li>Type-2 PLL</li>
+            </ul>
+          </div>
+          <div class="mrow">
+            <h3>Layout and physical verification</h3>
+            <ul class="tags">
+              <li>Analog layout</li>
+              <li>DRC and LVS</li>
+              <li>Post-layout simulation</li>
+              <li>Standard-cell layout</li>
+              <li>Post-layout cell characterization</li>
+            </ul>
+          </div>
+          <div class="mrow">
+            <h3>Digital VLSI and FPGA</h3>
+            <ul class="tags">
+              <li>AXI4-Lite master</li>
+              <li>AXI BRAM Controller</li>
+              <li>Dadda multiplier</li>
+              <li>RV32IM M-extension</li>
+              <li>Radix-2 restoring division</li>
+              <li>ChaCha20 accelerator</li>
+              <li>FPGA validation on PYNQ-Z2</li>
+            </ul>
+          </div>
+          <div class="mrow">
+            <h3>EDA and TCAD tools</h3>
+            <ul class="tags tags-mono">
+              <li>Cadence Virtuoso</li>
+              <li>HSPICE</li>
+              <li>Synopsys Custom WaveView</li>
+              <li>Xilinx Vivado</li>
+              <li>Sentaurus TCAD</li>
+              <li>Ngspice</li>
+              <li>Magic</li>
+            </ul>
+          </div>
+          <div class="mrow">
+            <h3>Process technologies</h3>
+            <ul class="tags tags-mono">
+              <li>GPDK 45 nm</li>
+              <li>UMC 65 nm</li>
+              <li>SCL 180 nm</li>
+              <li>SkyWater Sky130A</li>
+            </ul>
+          </div>
+          <div class="mrow">
+            <h3>Modeling, programming and lab</h3>
+            <ul class="tags">
+              <li class="mono">Verilog-A</li>
+              <li class="mono">Python</li>
+              <li>Physics-based compact modeling</li>
+              <li>Polaris electrical characterization tool</li>
+              <li>EDA server and license administration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== EXPERIENCE & EDUCATION ============================== -->
+    <section class="sec" id="experience">
+      <div class="wrap">
+        <div class="sec-head"><h2>Experience and education</h2><span class="trace" aria-hidden="true"></span></div>
+        <div class="xp-grid">
+          <div>
+            <h3 class="col-title">Experience</h3>
+            <ol class="timeline">
+              <li>
+                <time>Jul 2024 – present</time>
+                <h4>Research Assistant</h4>
+                <p class="org">MCL, IIT Bombay</p>
+                <ul>
+                  <li>Administer the MCL server infrastructure: Synopsys EDA tool installations and licenses, resource allocation, hardware maintenance, server security and configuration.</li>
+                </ul>
+              </li>
+              <li>
+                <time>Jul 2021 – Feb 2023</time>
+                <h4>Programmer Analyst</h4>
+                <p class="org">Cognizant Technology Solutions</p>
+                <ul>
+                  <li>Platform upgrades, application deployments, incident management, disruption handling and service-request management for Qlik Sense.</li>
+                  <li>Multi-node Qlik Sense upgrades across test, acceptance and production environments, along with Qlik NPrinting, Qlik Alerting, GeoAnalytics, Web Connector and Forms extension.</li>
+                  <li>Monitoring-app and NPrinting setup, and deployment and migration of Qlik Sense apps and extensions.</li>
+                  <li>Troubleshooting of access, data connection, reload-failure and performance issues; site administration and content security rules in the Qlik Management Console.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+          <div>
+            <h3 class="col-title">Education</h3>
+            <ol class="timeline">
+              <li>
+                <time>2027 (expected)</time>
+                <h4>M.Tech, Solid State Devices</h4>
+                <p class="org">Electrical Engineering, IIT Bombay</p>
+                <p class="score"><span>CPI</span> 8.76</p>
+              </li>
+              <li>
+                <time>2021</time>
+                <h4>B.Tech, Electrical Engineering</h4>
+                <p class="org">YCCE, Nagpur (RTMNU)</p>
+                <p class="score"><span>CPI</span> 8.66</p>
+              </li>
+            </ol>
+            <h3 class="col-title">Graduate coursework</h3>
+            <ul class="courses">
+              <li>CMOS Analog VLSI Design</li>
+              <li>RF Chip Design</li>
+              <li>Mixed Signal VLSI Design</li>
+              <li>IC Design for Sensor Systems</li>
+              <li>VLSI Design</li>
+              <li>VLSI Design Lab</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SEMINAR & ACHIEVEMENTS ============================== -->
+    <section class="sec" id="seminar">
+      <div class="wrap">
+        <div class="sec-head"><h2>Seminar and achievements</h2><span class="trace" aria-hidden="true"></span></div>
+        <div class="sem-grid">
+          <article class="seminar">
+            <p class="sem-kind">M.Tech seminar, Jan – May 2026</p>
+            <h3>Physics-Based Compact Modeling of Complementary Switching HfO₂ ReRAM</h3>
+            <p>Guide: Prof. Udayan Ganguly, IIT Bombay</p>
+            <p>Implemented a CS ReRAM model in HSPICE from La Torre et al. (2019) and reproduced the symmetric butterfly I-V with dual HRS states.</p>
+            <button class="btn btn-sm" type="button" data-open="cs-reram-model">View seminar details</button>
+          </article>
+          <ul class="awards">
+            <li>
+              <span class="grade">AA</span>
+              <p>Grade in <strong>M.Tech Seminar</strong> and <strong>VLSI Design Lab</strong> at IIT Bombay.</p>
+            </li>
+            <li>
+              <span class="grade">AB</span>
+              <p>Grade in 4 courses, including <strong>Integrated Circuit Design for Sensor Systems</strong>, at IIT Bombay.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="sec" id="contact">
+      <div class="wrap">
+        <div class="sec-head"><h2>Contact</h2><span class="trace" aria-hidden="true"></span></div>
+        <div class="contact">
+          <p class="contact-lede">Get in touch about analog, mixed-signal or RF IC design roles.</p>
+          <div class="email-row">
+            <a class="email" href="mailto:atharvapimpalkar2@gmail.com">atharvapimpalkar2@gmail.com</a>
+            <button class="btn btn-sm" id="copy-email" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+              <span>Copy email</span>
+            </button>
+            <span class="sr-only" id="copy-status" aria-live="polite"></span>
+          </div>
+          <div class="contact-links">
+            <a class="btn" href="https://www.linkedin.com/in/atharva-pimpalkar-a2368b1b5/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/AtharvaP111" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p class="motto">Even infinite resistance cannot drop our potential.</p>
+      <p>© <span id="year">2026</span> Atharva P. Pimpalkar</p>
+    </div>
+  </footer>
+
+  <!-- Project details dialog -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="document">
+      <button class="icon-btn modal-close" type="button" data-close aria-label="Close project details">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Figure zoom -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure" hidden>
+    <button class="icon-btn lb-close" type="button" aria-label="Close enlarged figure">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <figure class="lb-fig">
+      <div class="lb-media" id="lb-media"></div>
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
